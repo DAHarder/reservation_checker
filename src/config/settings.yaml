@@ -1,0 +1,39 @@
+campgrounds:
+- id: 231986 # 'paradise in oregon'
+  sites:
+  - '53'
+- id: 233225 # 'spring campground'
+  sites:
+  - '69'
+  - '08'
+  - '03'
+- id: 233965 # tillicum campground
+  sites:
+  - '23'
+  - '30'
+- id: 251713 # 'humbug campground'
+  sites:
+  - '08'
+- id: 233294 # 'house rock campground'
+  sites:
+  - '04'
+  - '15' # combine with 14 if available, is ok if not
+  - '14'
+- id: 273782 # 'Soda creek campground'
+  sites:
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  - '08'
+  - '10'
+- id: 250032 # Lower falls campground, Gifford forest
+  sites:
+  - '07'
+  - '08'
+  - '09'
+  - '21'
+  - '28'
