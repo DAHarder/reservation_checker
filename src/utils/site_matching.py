@@ -9,7 +9,7 @@ the trailing space), '38 Double Campsite'. A configured entry matches a site if:
 """
 
 import re
-from typing import Iterable, List, Optional, Tuple
+from typing import Iterable, List, Optional
 
 _LEADING_NUMBER = re.compile(r"^\s*(\d+)(?=\s|$)")
 
@@ -46,11 +46,3 @@ def find_unmatched(configured_sites: Iterable[object], actual_names: Iterable[st
     """Return configured entries that match none of the given site names."""
     actual = list(actual_names)
     return [str(c) for c in configured_sites if not any(site_matches(c, a) for a in actual)]
-
-
-def sort_key(name: str) -> Tuple[int, int, str]:
-    """Sort numbered sites numerically first, then everything else by name."""
-    number = leading_number(name)
-    if number is not None:
-        return (0, number, name.casefold())
-    return (1, 0, name.casefold())

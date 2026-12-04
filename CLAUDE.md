@@ -52,7 +52,7 @@ The codebase follows a service-oriented structure:
 - **services/availability_service.py**: Core business logic
   - Fetches all campground names and campground-months concurrently (thread pool)
   - `analyze_month()` (pure) turns API data into per-site available dates; `_print_campground()` renders them
-  - Output is grouped by site with consecutive nights collapsed
+  - Prints one `✓ Campsite X is available on DATE` line per available date
   - Warns when a configured site matches nothing at the campground
   - Distinguishes API failures (yellow warning) from months with no availability (red)
 - **utils/api_utils.py**: Recreation.gov API wrapper
@@ -61,9 +61,8 @@ The codebase follows a service-oriented structure:
   - TLS is verified by default; `configure(verify_ssl=False)` (CLI `--insecure`) disables it. This machine's network intercepts TLS, so `--insecure` is needed here.
 - **utils/get_dates.py**: Date utilities
   - Fridays/Saturdays in camping months (May-September) from today through one year out (rolling window)
-  - `collapse_consecutive_dates()` merges runs of consecutive days
 - **utils/site_matching.py**: Matches configured sites to API site names (case/whitespace/leading-zero insensitive; a bare number matches a site starting with that number)
-- **utils/formatting.py**: Date-range text and the Recreation.gov campground link
+- **utils/formatting.py**: Recreation.gov campground link
 - **utils/config_validator.py**: Validates settings.yaml structure
 - **utils/logger.py**: Logging setup (errors to console, all logs to daily file in `logs/`)
 

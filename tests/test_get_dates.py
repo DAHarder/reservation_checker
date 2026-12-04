@@ -26,16 +26,3 @@ def test_only_weekend_days_in_camping_months():
 
 def test_leap_day_start_does_not_crash():
     assert gd.get_future_fridays_and_saturdays(date(2028, 2, 29))
-
-
-def test_collapse_consecutive_dates():
-    dates = ['2027-05-28', '2027-05-21', '2027-05-22', '2027-05-29', '2027-06-04']
-    assert gd.collapse_consecutive_dates(dates) == [
-        ('2027-05-21', '2027-05-22'),
-        ('2027-05-28', '2027-05-29'),
-        ('2027-06-04', '2027-06-04'),
-    ]
-
-
-def test_collapse_empty():
-    assert gd.collapse_consecutive_dates([]) == []

@@ -1,8 +1,8 @@
 """Utilities for getting camping dates."""
 
 import logging
-from datetime import date, datetime, timedelta
-from typing import List, Optional, Tuple
+from datetime import date, timedelta
+from typing import List, Optional
 
 # Constants
 CAMPING_MONTHS = [5, 6, 7, 8, 9]  # May through September
@@ -41,23 +41,3 @@ def get_future_fridays_and_saturdays(from_date: Optional[date] = None) -> List[s
 
     logger.info(f"Found {len(days)} weekend dates from {start} to {end}")
     return days
-
-
-def collapse_consecutive_dates(dates: List[str]) -> List[Tuple[str, str]]:
-    """Collapse YYYY-MM-DD strings into (first, last) runs of consecutive days.
-
-    Example: ['2027-05-21', '2027-05-22', '2027-05-28'] ->
-             [('2027-05-21', '2027-05-22'), ('2027-05-28', '2027-05-28')]
-    """
-    runs: List[Tuple[str, str]] = []
-    previous: Optional[date] = None
-    run_start = ""
-    for day in sorted(dates):
-        current = datetime.strptime(day, "%Y-%m-%d").date()
-        if previous is not None and current - previous == timedelta(days=1):
-            runs[-1] = (run_start, day)
-        else:
-            run_start = day
-            runs.append((day, day))
-        previous = current
-    return runs

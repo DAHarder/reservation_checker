@@ -60,10 +60,8 @@ def test_output_groups_by_site_and_warns_about_unmatched(monkeypatch, capsys, on
     out = capsys.readouterr().out
     assert "Configured site(s) not found at this campground: '99'" in out
     assert 'May 2027:' in out
-    assert '\n  21 Double\n' in out
-    assert '✓' not in out
-    assert 'Fri 5/21 – Sat 5/22 (2 nights)' in out
-    assert 'http' not in out.split('May 2027:')[1]  # no per-stay links
+    assert '✓ Campsite 21 Double is available on 2027-05-21' in out
+    assert '✓ Campsite 21 Double is available on 2027-05-22' in out
 
 
 def test_fetch_failure_is_reported_not_called_empty(monkeypatch, capsys, one_campground_config):

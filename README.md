@@ -51,14 +51,12 @@ warns you.
 
 ## Output
 
-Availability is grouped by site, with consecutive nights collapsed. Each campground is
-preceded by its Recreation.gov booking link:
+Each campground shows its Recreation.gov link, then one line per available date:
 
 ```
 May 2027:
-  38 Double Campsite
-      Fri 5/21 – Sat 5/22 (2 nights)
-      Fri 5/28 – Sat 5/29 (2 nights)
+✓ Campsite 069 is available on 2027-05-21
+✗ No campsites available for July 2027 (some dates not yet released)
 ```
 
 ## Development
