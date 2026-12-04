@@ -33,3 +33,8 @@ def test_named_entry_requires_full_match():
 def test_find_unmatched():
     actual = ['07', '08 Double', '21 Double ']
     assert sm.find_unmatched(['07', '21', '28', '99 Double'], actual) == ['28', '99 Double']
+
+
+def test_sort_key_orders_numbers_first_then_names():
+    names = ['Group A', '10', '2 Double', '009', '9']
+    assert sorted(names, key=sm.sort_key) == ['2 Double', '009', '9', '10', 'Group A']

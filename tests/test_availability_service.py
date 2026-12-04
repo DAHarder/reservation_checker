@@ -99,3 +99,15 @@ def test_ssl_error_prints_once_and_stops(monkeypatch, capsys, one_campground_con
     out = capsys.readouterr().out
     assert out.count('SSL certificate verification failed') == 1
     assert 'Availability check completed.' not in out
+
+
+def test_sites_print_in_numeric_order(monkeypatch, capsys, tmp_path):
+    config = tmp_path / 'settings.yaml'
+    config.write_text("campgrounds:\n- id: 1\n  sites:\n  - '3'\n  - '10'\n  - '21'\n  - '69'\n")
+    available = {'2027-05-21T00:00:00Z': 'Available'}
+    # API returns them out of order
+    fake_api(monkeypatch, [campsite('069', available), campsite('10', available),
+                           campsite('21 Double ', available), campsite('003', available)])
+    svc.check_availability(str(config))
+    lines = [l for l in capsys.readouterr().out.splitlines() if l.startswith('✓')]
+    assert [l.split()[2] for l in lines] == ['003', '10', '21', '069']

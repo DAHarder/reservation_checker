@@ -175,7 +175,7 @@ def _print_campground(campground: Dict, name: str, month_results: List[MonthResu
             print(colored(f"⚠ Could not fetch data for {month_result.label} (see logs)", 'yellow'))
         elif month_result.available:
             print(f"\n{month_result.label}:")
-            for entry in month_result.available:
+            for entry in sorted(month_result.available, key=lambda e: site_matching.sort_key(e.site)):
                 for date in entry.dates:
                     logger.info(f"Available: {campground_id} - {entry.site} - {date}")
                     print(colored(f"✓ Campsite {entry.site} is available on {date}", 'green'))
