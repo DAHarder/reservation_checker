@@ -2,7 +2,6 @@
 
 import argparse
 import logging
-from datetime import datetime
 
 import services.availability_service as availability_service
 import utils.logger as logger_utils
@@ -19,12 +18,10 @@ def main() -> None:
     
     args = parser.parse_args()
     
-    # Use current year automatically
-    current_year = datetime.now().year
-    logger.info(f"Starting availability check for year {current_year}")
-    
+    logger.info("Starting availability check for the next 12 months")
+
     # Call the check_availability function from availability_service
-    availability_service.check_availability(current_year, args.config)
+    availability_service.check_availability(args.config)
 
 if __name__ == "__main__":
     main()

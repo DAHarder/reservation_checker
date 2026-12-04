@@ -54,9 +54,7 @@ The codebase follows a service-oriented structure:
   - Fetches availability data by month
   - Handles all HTTP communication and error cases
 - **utils/get_dates.py**: Date calculation utilities
-  - Generates lists of Fridays/Saturdays in camping months (May-September)
-  - Filters dates to only include today forward
-  - Detects if camping season has passed
+  - Generates Fridays/Saturdays in camping months (May-September) from today through one year out (rolling window)
 - **utils/config_validator.py**: Validates settings.yaml structure
 - **utils/logger.py**: Logging setup (errors to console, all logs to daily file in `logs/`)
 
@@ -69,8 +67,7 @@ The codebase follows a service-oriented structure:
 
 ## Key Behaviors
 
-- The application always uses the current year automatically
+- The application checks a rolling window: today through one year later (may span two calendar years)
 - API responses include availability quantities as a dictionary keyed by ISO datetime strings (e.g., `"2025-05-16T00:00:00Z": 1`)
 - Campground names are cached in-memory to reduce API calls
-- If the current date is past September, the application exits with a message to run next year
 - Results are displayed per-campground with Recreation.gov URLs for easy booking

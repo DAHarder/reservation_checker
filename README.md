@@ -1,6 +1,6 @@
 # Campground Availability Checker
 
-A Python tool that checks campsite availability on weekends (Fridays and Saturdays) for all months until end of September using the Recreation.gov API.
+A Python tool that checks campsite availability on weekends (Fridays and Saturdays) for camping months (May–September) over the next 12 months using the Recreation.gov API.
 
 ## Quick Start
 

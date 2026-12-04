@@ -21,11 +21,10 @@ logger = logging.getLogger("reservation_checker")
 
 
 
-def check_availability(year: int, config_path: str = 'config/settings.yaml') -> None:
-    """Check campground availability for the specified year.
-    
+def check_availability(config_path: str = 'config/settings.yaml') -> None:
+    """Check campground availability for the next 12 months.
+
     Args:
-        year: The year to check availability for
         config_path: Path to the settings YAML file
     """
     try:
@@ -52,16 +51,9 @@ def check_availability(year: int, config_path: str = 'config/settings.yaml') -> 
         print(colored(error_msg, 'red'))
         return
 
-    # Get all Fridays and Saturdays from today through end of September
-    all_dates = get_dates.get_future_fridays_and_saturdays(year)
-    
-    # Check if we're past the camping season (past September)
-    if all_dates is None:
-        error_msg = f"Error: It's past September in {year}. The camping season (May-September) has ended. Run this next year."
-        logger.warning(error_msg)
-        print(colored(error_msg, 'red'))
-        return
-    
+    # Get all camping-season Fridays and Saturdays from today through one year out
+    all_dates = get_dates.get_future_fridays_and_saturdays()
+
     logger.info(f"Found {len(all_dates)} weekend dates to check")
     print("")
     for campground in settings['campgrounds']:
@@ -73,15 +65,14 @@ def check_availability(year: int, config_path: str = 'config/settings.yaml') -> 
         print(f"Checking data for {campground_name} (ID: {campground_id})")
         print(colored(f"https://www.recreation.gov/camping/campgrounds/{campground_id}", 'yellow'))
 
-        # Group dates by month
+        # Group dates by (year, month); the window can span two calendar years
         dates_by_month = defaultdict(list)
         for date in all_dates:
-            # Extract month and year from date
             date_obj = datetime.strptime(date, "%Y-%m-%d")
-            dates_by_month[date_obj.month].append(date)
+            dates_by_month[(date_obj.year, date_obj.month)].append(date)
 
         # Fetch data for each month
-        for month, dates in dates_by_month.items():
+        for (year, month), dates in dates_by_month.items():
             month_has_availability = False
             month_has_nyr = False
             month_header_printed = False
@@ -102,7 +93,7 @@ def check_availability(year: int, config_path: str = 'config/settings.yaml') -> 
                             if availability_status == "Available":
                                 # Print month header before first available site
                                 if not month_header_printed:
-                                    print(f"\n{calendar.month_name[month]}:")
+                                    print(f"\n{calendar.month_name[month]} {year}:")
                                     month_header_printed = True
                                 msg = f"✓ Campsite {result['site']} is available on {date}"
                                 logger.info(f"Available: {campground_id} - {result['site']} - {date}")
@@ -113,9 +104,9 @@ def check_availability(year: int, config_path: str = 'config/settings.yaml') -> 
 
             if not month_has_availability:
                 if month_has_nyr:
-                    print(colored(f"✗ No campsites available for {calendar.month_name[month]} (some dates not yet released)", 'red'))
+                    print(colored(f"✗ No campsites available for {calendar.month_name[month]} {year} (some dates not yet released)", 'red'))
                 else:
-                    print(colored(f"✗ No campsites found for {calendar.month_name[month]}", 'red'))
+                    print(colored(f"✗ No campsites found for {calendar.month_name[month]} {year}", 'red'))
         print("-" * 50)  # Separator for each campground
     
     logger.info("Availability check completed")
