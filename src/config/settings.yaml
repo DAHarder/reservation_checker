@@ -33,7 +33,8 @@ campgrounds:
 - id: 250032 # Lower falls campground, Gifford forest
   sites:
   - '07'
-  - '08'
+  - '08 Double'
   - '09'
-  - '21'
-  - '28'
+  - '21 Double'
+  - '28 Double'
+  - '38 Double Campsite'
